@@ -1,0 +1,18 @@
+{
+  "name": "us-jamestown-1607",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jamestown 1607: Survive the Starving Time — Unit 1 U.S. History survival story (TEKS 8.1B, 8.2A, 8.2B, 8.12B, 8.31B). Play an ordinary Jamestown settler, 1607-1619, through six dated chapters and twelve graded decisions tracking the real timeline. Server-authoritative Socket.IO backend with a live Teacher Command Center.",
+  "comment": "No npm workspaces: this drive is exFAT, which cannot host the symlinks/junctions workspace linking requires. server/ and client/ install independently; `npm install` here cascades via postinstall.",
+  "scripts": {
+    "postinstall": "npm install --prefix server --no-fund --no-audit && npm install --prefix client --no-fund --no-audit",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "test": "npm test --prefix server",
+    "build": "npm run build --prefix client",
+    "start": "node server/src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
