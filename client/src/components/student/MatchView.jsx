@@ -32,7 +32,14 @@ export default function MatchView({ state, dispatch }) {
   const { begin, eventCard, turn, feedback, darkestHour } = match;
   const meta = begin.meta;
 
-  const phase = eventCard?.chapter || turn?.chapter;
+  // The engine batches the next chapter's card+turn together with this
+  // chapter's LAST turn:resolution — eventCard AND turn have both already
+  // raced ahead by the time this feedback renders. Pin the header to the last
+  // chapter seen before feedback started so it doesn't read "Chapter 3" over
+  // a Chapter 2 verdict.
+  const settledChapterRef = useRef(null);
+  if (!feedback) settledChapterRef.current = eventCard?.chapter || turn?.chapter || settledChapterRef.current;
+  const phase = feedback ? (settledChapterRef.current || eventCard?.chapter || turn?.chapter) : (eventCard?.chapter || turn?.chapter);
   const lowMeter = Object.entries(match.meters || {}).find(([, v]) => v <= 15);
 
   return (
